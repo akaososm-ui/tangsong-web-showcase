@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "cthulhu",
+    "title": "旧日密典 · 克苏鲁神话人物全图鉴",
+    "subtitle": "THE MYTHOS GRIMOIRE",
+    "category": "知识图鉴",
+    "categoryId": "codex",
+    "cover": "./cthulhu/images/cthulhu.webp",
+    "href": "./cthulhu/",
+    "summary": "收录 18 位外神、旧日支配者、旧神、异种眷族与禁忌人类。全套定制 3:4 暗黑诡异漫画风立绘，内置 SAN 值理智检定互动、阵营筛选、关键词搜索、神系谱系与《根本没有这种副本》原著溯源及 17 部作品推荐。",
+    "tags": ["暗黑漫画风", "18位定制立绘", "SAN值互动", "纯前端静态"],
+    "featured": true,
+    "updatedAt": "2026-12-29",
+    "size": "4.7 MB",
+    "highlights": [
+      "18 张 864×1152 WebP 高清立绘",
+      "5 层神系对比表 & 6 大高频术语卡",
+      "《根本没有这种副本》原著与《天拜我》溯源"
+    ]
+  }
+]

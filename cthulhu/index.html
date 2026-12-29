@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旧日密典 · 克苏鲁神话人物全图鉴</title>
+  <meta name="description" content="18 位克苏鲁神话核心角色暗黑诡异漫画风定制立绘，含 SAN 值理智检定互动、神系谱系与《根本没有这种副本》原著溯源及 17 部作品推荐。" />
+  <meta property="og:title" content="旧日密典 · 克苏鲁神话人物全图鉴" />
+  <meta property="og:description" content="18 位外神、旧日支配者、旧神与异种眷族暗黑漫画风全图鉴，支持 SAN 值互动、阵营筛选与关键词检索。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./images/cthulhu.webp" />
+  <style>
+    :root {
+      --bg-void: #07090b;
+      --bg-panel: #101419;
+      --bg-panel-alt: #151b22;
+      --bg-elevated: #1a222b;
+      --ink-border: #2a333f;
+      --ink-strong: #000000;
+      --gold: #d4b475;
+      --gold-dim: #9e834e;
+      --teal: #2dd4bf;
+      --teal-dim: #145e56;
+      --crimson: #c93b4b;
+      --crimson-glow: rgba(201, 59, 75, 0.45);
+      --amber: #eab308;
+      --violet: #a78bfa;
+      --text-main: #e6e1d6;
+      --text-muted: #98a2b3;
+      --text-dim: #667085;
+      --shadow-comic: 4px 4px 0 #000000;
+      --shadow-comic-lg: 8px 8px 0 #000000;
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% 10%, rgba(45, 212, 191, 0.07), transparent 60%),
+        radial-gradient(ellipse 70% 55% at 85% 18%, rgba(212, 180, 117, 0.06), transparent 65%),
+        radial-gradient(ellipse 90% 60% at 50% 100%, rgba(201, 59, 75, 0.08), transparent 65%);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+      transition: box-shadow 0.4s ease;
+    }
+
+    /* 轻微暗黑漫画纸张噪点与网点纹理 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* SAN 过低时页面边缘红雾警示 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      box-shadow: inset 0 0 110px rgba(201, 59, 75, 0.72), inset 0 0 26px rgba(201, 59, 75, 0.9);
+    }
+
+    body.san-warn::after {
+      opacity: 0.45;
+    }
+
+    body.san-danger::after {
+      opacity: 0.85;
+      animation: sanPulse 2.4s infinite ease-in-out;
+    }
+
+    body.san-shake {
+      animation: microShake 0.28s linear 1;
+    }
+
+    @keyframes sanPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 0.98; }
+    }
+
+    @keyframes microShake {
+      0% { transform: translate(0, 0); }
+      20% { transform: translate(-2px, 1px); }
+      40% { transform: translate(2px, -1px); }
+      60% { transform: translate(-1px, -2px); }
+      80% { transform: translate(1px, 2px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 22px 72px;
+    }
+
+    /* 顶部标题与 SAN 状态栏 */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 11, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--gold-dim);
+      margin: 0 -22px 26px;
+      padding: 14px 22px;
+    }
+
+    .masthead-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-sigil {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border: 2px solid var(--gold);
+      background: #0d1216;
+      box-shadow: 3px 3px 0 #000;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-sigil svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      line-height: 1.2;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* SAN 值互动槽 */
+    .masthead-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .back-home-link {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 7px 12px;
+      background: #0d1216;
+      color: var(--gold);
+      border: 2px solid var(--gold-dim);
+      box-shadow: 3px 3px 0 #000;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .back-home-link:hover {
+      background: var(--gold);
+      color: #07090b;
+      transform: translate(-1px, -1px);
+    }
+
+    .san-panel {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 2px solid var(--ink-border);
+      padding: 8px 14px;
+      box-shadow: var(--shadow-comic);
+    }
+
+    .san-panel.warn {
+      border-color: var(--amber);
+    }
+
+    .san-panel.danger {
+      border-color: var(--crimson);
+      box-shadow: 4px 4px 0 #000, 0 0 14px var(--crimson-glow);
+    }
+
+    .san-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 146px;
+      gap: 4px;
+    }
+
+    .san-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+    }
+
+    .san-label {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .san-value {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .san-panel.warn .san-value { color: var(--amber); }
+    .san-panel.danger .san-value { color: var(--crimson); }
+
+    .san-bar-track {
+      height: 8px;
+      background: #050608;
+      border: 1px solid #303a48;
+      overflow: hidden;
+    }
+
+    .san-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--teal-dim), var(--teal));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease;
+    }
+
+    .san-panel.warn .san-bar-fill {
+      background: linear-gradient(90deg, #92400e, var(--amber));
+    }
+
+    .san-panel.danger .san-bar-fill {
+      background: linear-gradient(90deg, #6f121e, var(--crimson));
+    }
+
+    .san-reset-btn {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 2px solid var(--gold-dim);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #000;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .san-reset-btn:hover {
+      background: var(--gold);
+      color: #07090b;
+      transform: translate(-1px, -1px);
+    }
+
+    .san-reset-btn:active {
+      transform: translate(1px, 1px);
+    }
+
+    /* 主导航标签页 */
+    .hero-intro {
+      background: linear-gradient(135deg, rgba(16, 20, 25, 0.96), rgba(10, 14, 18, 0.96));
+      border: 2px solid var(--ink-border);
+      border-left: 5px solid var(--gold);
+      box-shadow: var(--shadow-comic-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .hero-copy h1 span {
+      color: var(--gold);
+    }
+
+    .hero-copy p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      max-width: 780px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: #0a0d11;
+      border: 2px solid #232c37;
+      padding: 10px 16px;
+      min-width: 88px;
+      text-align: center;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .stat-box span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .main-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--ink-border);
+      padding-bottom: 14px;
+    }
+
+    .tab-btn {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 10px 20px;
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 2px solid var(--ink-border);
+      box-shadow: var(--shadow-comic);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: var(--gold-dim);
+      transform: translate(-1px, -1px);
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #07090b;
+      border-color: #f0d79e;
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 筛选栏与搜索框 */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      background: var(--bg-panel);
+      border: 2px solid var(--ink-border);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-comic);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 13px;
+      background: #0b0e12;
+      color: var(--text-muted);
+      border: 2px solid #26303d;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--text-main);
+      border-color: var(--teal);
+    }
+
+    .pill-btn.active {
+      background: var(--teal-dim);
+      color: #e6fffb;
+      border-color: var(--teal);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .pill-btn[data-faction="outer"].active {
+      background: #2f1f4d;
+      border-color: var(--violet);
+      color: #f3e8ff;
+    }
+    .pill-btn[data-faction="great"].active {
+      background: #144d46;
+      border-color: var(--teal);
+      color: #e6fffb;
+    }
+    .pill-btn[data-faction="elder"].active {
+      background: #4e3d18;
+      border-color: var(--gold);
+      color: #fff6dc;
+    }
+    .pill-btn[data-faction="race"].active {
+      background: #1d354f;
+      border-color: #60a5fa;
+      color: #dbeafe;
+    }
+    .pill-btn[data-faction="human"].active {
+      background: #4e1b24;
+      border-color: var(--crimson);
+      color: #ffe4e6;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: #06080a;
+      color: var(--text-main);
+      border: 2px solid var(--ink-border);
+      padding: 8px 34px 8px 12px;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .result-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* 图鉴卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
+      gap: 22px;
+    }
+
+    .entity-card {
+      background: var(--bg-panel);
+      border: 2px solid #2b3542;
+      box-shadow: 5px 5px 0 #000;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .entity-card:hover {
+      transform: translate(-3px, -4px);
+      border-color: var(--gold);
+      box-shadow: 8px 8px 0 #000;
+    }
+
+    .entity-card:focus-visible {
+      outline: 2px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    .card-art-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #050709;
+      overflow: hidden;
+      border-bottom: 2px solid #000;
+    }
+
+    .card-art-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+      filter: contrast(1.04) saturate(0.95);
+    }
+
+    .entity-card:hover .card-art-wrap img {
+      transform: scale(1.04);
+      filter: contrast(1.08) saturate(1.06);
+    }
+
+    .card-art-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 9, 11, 0.25) 0%, transparent 28%, transparent 65%, rgba(7, 9, 11, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .card-index {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: rgba(7, 9, 11, 0.88);
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+      letter-spacing: 0.08em;
+    }
+
+    .faction-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border: 1.5px solid #000;
+      box-shadow: 2px 2px 0 #000;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-outer { background: #3b2667; color: #f3e8ff; }
+    .badge-great { background: #0f5f57; color: #ccfbf1; }
+    .badge-elder { background: #745a1e; color: #fef3c7; }
+    .badge-race { background: #1e3a5f; color: #dbeafe; }
+    .badge-human { background: #7a1c29; color: #ffe4e6; }
+
+    .card-san-tag {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 2px 7px;
+      background: rgba(7, 9, 11, 0.88);
+      color: #fca5a5;
+      border: 1px solid rgba(201, 59, 75, 0.7);
+    }
+
+    .card-body {
+      padding: 13px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .card-name {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.25;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-en {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 0.84rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .card-tagline {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 2px;
+      flex: 1;
+    }
+
+    .card-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #28323e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .card-danger {
+      color: var(--crimson);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--bg-panel);
+      border: 2px dashed var(--ink-border);
+      color: var(--text-muted);
+    }
+
+    /* 详情弹窗 Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(3, 5, 7, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 1040px;
+      max-height: 92vh;
+      background: var(--bg-panel);
+      border: 2px solid var(--gold);
+      box-shadow: 10px 10px 0 #000, 0 0 40px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalRise 0.2s ease;
+    }
+
+    @keyframes modalRise {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: #0a0d11;
+      border-bottom: 2px solid var(--ink-border);
+      gap: 12px;
+    }
+
+    .modal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1.5px solid #354150;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #000;
+      transition: all 0.14s ease;
+    }
+
+    .modal-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .modal-close {
+      background: #3d141a;
+      border-color: var(--crimson);
+      color: #ffe4e6;
+    }
+
+    .modal-close:hover {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .modal-content {
+      display: grid;
+      grid-template-columns: minmax(270px, 360px) 1fr;
+      overflow-y: auto;
+      max-height: calc(92vh - 54px);
+    }
+
+    .modal-left {
+      background: #080a0d;
+      border-right: 2px solid var(--ink-border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-portrait {
+      aspect-ratio: 3 / 4;
+      border: 2px solid var(--gold-dim);
+      box-shadow: 4px 4px 0 #000;
+      overflow: hidden;
+      background: #050709;
+    }
+
+    .modal-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .meta-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed #252e3a;
+    }
+
+    .meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .meta-key {
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+
+    .meta-val {
+      color: var(--text-main);
+    }
+
+    .meta-val.danger {
+      color: #fca5a5;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .modal-right {
+      padding: 22px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-header-block {
+      border-bottom: 2px solid var(--ink-border);
+      padding-bottom: 14px;
+    }
+
+    .modal-header-block .eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .inline-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border: 1.5px solid #000;
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .modal-title-cn {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+      color: var(--gold);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .modal-title-en {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .modal-subtitle {
+      margin-top: 8px;
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .dossier-section h3 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dossier-section h3::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 15px;
+      background: var(--teal);
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .dossier-section p {
+      font-size: 0.92rem;
+      color: #d7d2c7;
+      line-height: 1.75;
+    }
+
+    .quote-box {
+      background: #0a0d11;
+      border-left: 4px solid var(--gold);
+      border-top: 1px solid #252f3b;
+      border-right: 1px solid #252f3b;
+      border-bottom: 1px solid #252f3b;
+      padding: 12px 15px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #e9d9b4;
+      font-size: 0.92rem;
+    }
+
+    .canon-note {
+      background: rgba(45, 212, 191, 0.06);
+      border: 1.5px dashed rgba(45, 212, 191, 0.35);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: #b7e6df;
+    }
+
+    .canon-note strong {
+      color: var(--teal);
+    }
+
+    .relation-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .relation-chip {
+      font-size: 0.82rem;
+      padding: 5px 11px;
+      background: var(--bg-elevated);
+      color: var(--gold);
+      border: 1.5px solid var(--gold-dim);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #000;
+      transition: all 0.14s ease;
+    }
+
+    .relation-chip:hover {
+      background: var(--gold);
+      color: #07090b;
+      transform: translate(-1px, -1px);
+    }
+
+    /* SAN 理智检定 Toast */
+    .san-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 150;
+      max-width: 340px;
+      background: #0d1014;
+      border: 2px solid var(--crimson);
+      box-shadow: 6px 6px 0 #000, 0 0 22px rgba(201, 59, 75, 0.35);
+      padding: 12px 15px;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .san-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .san-toast.recover {
+      border-color: var(--teal);
+      box-shadow: 6px 6px 0 #000, 0 0 20px rgba(45, 212, 191, 0.28);
+    }
+
+    .san-toast-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .san-toast.recover .san-toast-title {
+      color: var(--teal);
+    }
+
+    .san-toast-body {
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    /* 第二标签页：世界观与神系谱系 */
+    .section-block {
+      background: var(--bg-panel);
+      border: 2px solid var(--ink-border);
+      box-shadow: var(--shadow-comic-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-heading::before {
+      content: "◆";
+      color: var(--teal);
+      font-size: 0.95rem;
+    }
+
+    .section-lead {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hierarchy-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 0.7fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .pyramid-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tier-card {
+      background: #0a0d12;
+      border: 2px solid #2b3542;
+      box-shadow: 4px 4px 0 #000;
+      padding: 15px 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tier-card.t-outer { border-left: 6px solid var(--violet); }
+    .tier-card.t-great { border-left: 6px solid var(--teal); margin-left: 20px; }
+    .tier-card.t-race  { border-left: 6px solid #60a5fa; margin-left: 40px; }
+    .tier-card.t-human { border-left: 6px solid var(--crimson); margin-left: 60px; }
+
+    .tier-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tier-title strong {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      color: var(--text-main);
+    }
+
+    .tier-title span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--gold);
+    }
+
+    .tier-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .tier-side {
+      background: linear-gradient(180deg, rgba(116, 90, 30, 0.22), rgba(10, 13, 18, 0.96));
+      border: 2px solid var(--gold-dim);
+      box-shadow: 4px 4px 0 #000;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .tier-side h4 {
+      font-family: var(--font-serif);
+      color: var(--gold);
+      font-size: 1.12rem;
+    }
+
+    .tier-side p {
+      font-size: 0.88rem;
+      color: #d7d2c7;
+    }
+
+    .tier-side .mini-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(212, 180, 117, 0.35);
+      padding-top: 10px;
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 680px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      border: 1.5px solid #27313d;
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .compare-table th {
+      background: #0a0e13;
+      color: var(--gold);
+      font-family: var(--font-serif);
+      letter-spacing: 0.04em;
+    }
+
+    .compare-table tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .glossary-card {
+      background: #0b0f14;
+      border: 2px solid #26313d;
+      box-shadow: 4px 4px 0 #000;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .glossary-card .term-en {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .glossary-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      color: var(--gold);
+    }
+
+    .glossary-card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* 第三标签页：作品溯源与推荐 */
+    .origin-spotlight {
+      background: linear-gradient(135deg, rgba(78, 27, 36, 0.42), rgba(16, 20, 25, 0.98) 55%);
+      border: 2px solid var(--gold);
+      box-shadow: 8px 8px 0 #000;
+      padding: 24px 26px;
+      margin-bottom: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .origin-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      background: var(--crimson);
+      color: #fff;
+      border: 1.5px solid #000;
+      box-shadow: 2px 2px 0 #000;
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .origin-spotlight h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .origin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .origin-kv {
+      background: rgba(7, 9, 11, 0.75);
+      border: 1.5px solid #3c2b31;
+      padding: 12px 14px;
+    }
+
+    .origin-kv .k {
+      font-size: 0.76rem;
+      color: var(--gold-dim);
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+
+    .origin-kv .v {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .origin-clue {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(7, 9, 11, 0.78);
+      border-left: 4px solid var(--teal);
+      font-size: 0.9rem;
+      color: #d7d2c7;
+      line-height: 1.7;
+    }
+
+    .rec-category {
+      margin-bottom: 26px;
+    }
+
+    .rec-cat-title {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      color: var(--gold);
+      border-bottom: 2px solid var(--ink-border);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rec-cat-title span {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .rec-card {
+      background: var(--bg-panel);
+      border: 2px solid #28323e;
+      box-shadow: 4px 4px 0 #000;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .rec-card:hover {
+      transform: translate(-2px, -2px);
+      border-color: var(--teal);
+    }
+
+    .rec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .rec-title {
+      font-family: var(--font-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .rec-author {
+      font-size: 0.78rem;
+      color: var(--gold-dim);
+      margin-top: 1px;
+    }
+
+    .rec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rec-tag {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      background: #0b0e12;
+      border: 1px solid #303a47;
+      color: var(--teal);
+    }
+
+    .rec-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.62;
+      flex: 1;
+    }
+
+    .rec-meta {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed #242e39;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rec-level {
+      color: var(--gold);
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    /* 页脚 */
+    .footer-note {
+      margin-top: 44px;
+      padding-top: 18px;
+      border-top: 1.5px solid #222b36;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 900px) {
+      .modal-content {
+        grid-template-columns: 1fr;
+      }
+      .modal-left {
+        border-right: none;
+        border-bottom: 2px solid var(--ink-border);
+      }
+      .modal-portrait {
+        max-width: 300px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .hierarchy-grid {
+        grid-template-columns: 1fr;
+      }
+      .tier-card.t-great,
+      .tier-card.t-race,
+      .tier-card.t-human {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-shell {
+        padding: 0 14px 56px;
+      }
+      .masthead {
+        margin: 0 -14px 20px;
+        padding: 12px 14px;
+      }
+      .masthead-actions {
+        width: 100%;
+      }
+      .san-panel {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .hero-intro {
+        padding: 16px;
+      }
+      .card-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+      }
+      .card-body {
+        padding: 10px;
+      }
+      .card-name {
+        font-size: 1rem;
+      }
+      .modal-right {
+        padding: 16px 16px 22px;
+      }
+      .san-toast {
+        left: 14px;
+        right: 14px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#d4b475" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="32" r="24" stroke-opacity="0.55" />
+            <polygon points="32,6 54,48 10,48" />
+            <circle cx="32" cy="34" r="8" stroke="#2dd4bf" />
+            <path d="M32 28 L34.2 34 L32 40 L29.8 34 Z" fill="#2dd4bf" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">旧日密典 · 克苏鲁神话人物全图鉴</div>
+          <div class="brand-sub">THE MYTHOS GRIMOIRE · ONLINE ARCHIVE</div>
+        </div>
+      </div>
+
+      <div class="masthead-actions">
+        <a class="back-home-link" href="../">← 作品展厅</a>
+        <div class="san-panel" id="sanPanel" aria-live="polite">
+          <div class="san-meta">
+            <div class="san-header">
+              <span class="san-label">SAN · 理智值</span>
+              <span class="san-value"><span id="sanCurrent">99</span> / 99</span>
+            </div>
+            <div class="san-bar-track">
+              <div class="san-bar-fill" id="sanBarFill"></div>
+            </div>
+          </div>
+          <button type="button" class="san-reset-btn" id="sanResetBtn" title="重归理性，恢复满值 SAN">恢复理智</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="hero-intro">
+      <div class="hero-copy">
+        <h1>不可名状的宇宙谱系：<span>18 位核心角色暗黑漫画全图鉴</span></h1>
+        <p>
+          收录克苏鲁神话中最具代表性的外神、旧日支配者、旧神、异种眷族与禁忌人类。每幅立绘均为暗黑诡异漫画风格定制绘制。
+          点击任意角色即可翻开密典档案——注意，直视古神将消耗你的 <strong>SAN 值</strong>。
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>18</strong><span>收录实体</span></div>
+        <div class="stat-box"><strong>5</strong><span>阵营层级</span></div>
+        <div class="stat-box"><strong>17</strong><span>延伸作品</span></div>
+      </div>
+    </section>
+
+    <nav class="main-tabs" role="tablist" aria-label="图鉴导航">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="codex">人物全图鉴（18）</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="lore">世界观与神系谱系</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="recs">作品溯源与精选推荐</button>
+    </nav>
+
+    <!-- 标签页 1：人物全图鉴 -->
+    <section class="tab-panel active" id="panel-codex" role="tabpanel">
+      <div class="filter-toolbar">
+        <div class="filter-pills" id="factionPills" role="group" aria-label="阵营筛选">
+          <button type="button" class="pill-btn active" data-faction="all">全部 (18)</button>
+          <button type="button" class="pill-btn" data-faction="outer">外神 (5)</button>
+          <button type="button" class="pill-btn" data-faction="great">旧日支配者 (6)</button>
+          <button type="button" class="pill-btn" data-faction="elder">旧神 (2)</button>
+          <button type="button" class="pill-btn" data-faction="race">异种与眷族 (4)</button>
+          <button type="button" class="pill-btn" data-faction="human">禁忌人类 (1)</button>
+        </div>
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="搜索名称 / 称号 / 领域…" aria-label="搜索角色" />
+          <button type="button" class="search-clear" id="searchClear" aria-label="清空搜索">×</button>
+        </div>
+      </div>
+
+      <div class="result-meta">
+        <span id="resultCount">当前显示 18 / 18 位档案</span>
+        <span>提示：点击卡片查看完整档案 · 弹窗内支持键盘 Esc 关闭与 ← / → 翻页</span>
+      </div>
+
+      <div class="card-grid" id="cardGrid"></div>
+    </section>
+
+    <!-- 标签页 2：世界观与神系谱系 -->
+    <section class="tab-panel" id="panel-lore" role="tabpanel">
+      <div class="section-block">
+        <h2 class="section-heading">神系与生态层级结构</h2>
+        <p class="section-lead">
+          洛夫克拉夫特本人行文朦胧，并未写死“战力排行榜”。下述四层主谱系与“旧神”分支，是后世作家（如奥古斯特·德雷斯）与桌游《克苏鲁的呼唤》（CoC）梳理出的通用参考结构，也是当下漫剧、网文与游戏最常采用的设定框架。
+        </p>
+
+        <div class="hierarchy-grid">
+          <div class="pyramid-stack">
+            <div class="tier-card t-outer">
+              <div class="tier-title">
+                <strong>第一层 · 外神（Outer Gods）</strong>
+                <span>宇宙法则级 / 维度之外</span>
+              </div>
+              <p>居于宇宙中心或多重维度之外，本身往往就是某种宇宙规则、原初混沌或时空概念的具象。几乎无法被物理消灭，对人类通常完全漠然（奈亚拉托提普除外）。代表：阿撒托斯、犹格·索托斯、奈亚拉托提普、莎布·尼古拉丝、格赫罗斯。</p>
+            </div>
+            <div class="tier-card t-great">
+              <div class="tier-title">
+                <strong>第二层 · 旧日支配者（Great Old Ones）</strong>
+                <span>星球与星域级 / 沉睡古神</span>
+              </div>
+              <p>极其强大的外星神明级存在，但大多拥有实体或受限于某种封印与星象条件。许多旧日支配者沉睡在深海、冰原或异界遗迹中，等待“群星归位”。代表：克苏鲁、哈斯塔、克图格亚、伊塔库亚、达贡、阿特拉克·纳克亚。</p>
+            </div>
+            <div class="tier-card t-race">
+              <div class="tier-title">
+                <strong>第三层 · 眷族与异种（Servitor &amp; Alien Races）</strong>
+                <span>文明与怪物层 / 执行者</span>
+              </div>
+              <p>侍奉神明的信徒种族，或曾经在远古统治地球的非人外星文明。人类在调查诡异事件时，最常正面遭遇的往往是这一层。代表：深潜者、修格斯、廷达罗斯猎犬、古老者。</p>
+            </div>
+            <div class="tier-card t-human">
+              <div class="tier-title">
+                <strong>第四层 · 禁忌人类与调查员（Humans）</strong>
+                <span>脆弱却好奇的观察者</span>
+              </div>
+              <p>传统克苏鲁原著中的人类极为渺小——可能是偶然踏入禁忌的学者、记者、侦探，或是痴狂的邪教徒与典籍作者。代表：阿卜杜拉·阿尔哈兹莱德（《死灵之书》作者）。</p>
+            </div>
+          </div>
+
+          <aside class="tier-side">
+            <h4>另一侧 · 旧神（Elder Gods）</h4>
+            <p>
+              在后世扩展体系与幻梦境作品中，存在一批与外神、旧日支配者站在对立或中立面的古老存在，常被称为“旧神”。它们曾经封印过部分肆虐的古神，偶尔会向渺小的人类投去一丝怜悯或冷峻的协助。
+            </p>
+            <p>
+              但请注意：旧神同样不是传统意义上的“仁慈天神”，它们依然冷漠而危险，出手往往遵循古老的秩序、猎杀趣味或自身利益。代表：诺登斯、巴斯特。
+            </p>
+            <div class="mini-note">
+              <strong>原著 vs. 衍生提醒：</strong>“善恶二元对抗（旧神 vs 旧日）”与“地水火风四元素宿敌”主要是德雷斯等后世作者补完的设定；洛夫克拉夫特本人更强调绝对冷漠的“宇宙主义”。
+            </div>
+          </aside>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>阵营</th>
+                <th>存在尺度</th>
+                <th>典型栖息地</th>
+                <th>对人类的普遍态度</th>
+                <th>人类直视后果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>外神</strong></td>
+                <td>宇宙规则 / 无限维度</td>
+                <td>混沌中心、维度夹缝、游荡星海</td>
+                <td>完全无视（奈亚拉托提普喜爱戏弄）</td>
+                <td>理智瞬间崩解，认知被彻底重写</td>
+              </tr>
+              <tr>
+                <td><strong>旧日支配者</strong></td>
+                <td>行星 / 恒星系级巨物</td>
+                <td>深海拉莱耶、极地、异界古城</td>
+                <td>漠然、偶以梦境波动影响敏感者</td>
+                <td>剧烈噩梦、幻听、信仰扭曲或疯狂</td>
+              </tr>
+              <tr>
+                <td><strong>旧神</strong></td>
+                <td>古老神域 / 幻梦境</td>
+                <td>深渊彼岸、月下神殿、幻梦境</td>
+                <td>疏离中立，极少数情况下提供庇护</td>
+                <td>敬畏与战栗，仍伴随不可预测的代价</td>
+              </tr>
+              <tr>
+                <td><strong>异种与眷族</strong></td>
+                <td>物理生物 / 高级外星文明</td>
+                <td>海港小镇、南极冰窟、时空棱角</td>
+                <td>驱逐、捕猎、祭祀、或冷眼旁观</td>
+                <td>极高死亡风险，身体畸变或精神重创</td>
+              </tr>
+              <tr>
+                <td><strong>禁忌人类</strong></td>
+                <td>凡人肉身</td>
+                <td>古老图书馆、秘密教派、疯人院</td>
+                <td>执迷于禁忌真相，常成为灾厄导火索</td>
+                <td>散播禁书与仪式，间接拖垮旁人理智</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h2 class="section-heading">6 大高频术语速查</h2>
+        <p class="section-lead">刷漫剧、看网文或了解 CoC 跑团时最常蹦出的六个核心词汇：</p>
+        <div class="glossary-grid">
+          <div class="glossary-card">
+            <span class="term-en">Cosmicism</span>
+            <h4>宇宙主义</h4>
+            <p>克苏鲁神话的哲学底色：人类在冷漠浩瀚的宇宙里微不足道，神明并非怀揣善恶来惩恶扬善，它们只是存在本身就足以碾碎人类的认知与文明。</p>
+          </div>
+          <div class="glossary-card">
+            <span class="term-en">SAN / Sanity Check</span>
+            <h4>SAN 值（理智检定）</h4>
+            <p>源自桌游《克苏鲁的呼唤》（CoC）的经典数值机制，用来量化角色承受诡异真相的精神上限。直视古神、读懂禁书时会做“理智检定”，俗称“掉 SAN 值”。</p>
+          </div>
+          <div class="glossary-card">
+            <span class="term-en">R'lyeh</span>
+            <h4>拉莱耶</h4>
+            <p>沉没于南太平洋海底的巨石古城，克苏鲁的沉睡之地。城市建筑违反常理，充满令人类头晕目眩、透视错乱的“非欧几里得几何”结构。</p>
+          </div>
+          <div class="glossary-card">
+            <span class="term-en">Necronomicon</span>
+            <h4>《死灵之书》</h4>
+            <p>由“疯狂的阿拉伯人”阿卜杜拉·阿尔哈兹莱德所著的虚构禁忌魔导书（原名《阿尔·阿吉夫》），记载着旧日支配者的名讳、召唤仪式与致命的宇宙真相。</p>
+          </div>
+          <div class="glossary-card">
+            <span class="term-en">Dreamlands</span>
+            <h4>幻梦境</h4>
+            <p>与现实并行、只能通过梦境与隐秘通道抵达的奇异维度。这里既有童话般瑰丽的奇幻城邦，也潜藏着冷酷的神明、食尸鬼与无尽深渊。</p>
+          </div>
+          <div class="glossary-card">
+            <span class="term-en">When the Stars Are Right</span>
+            <h4>群星归位</h4>
+            <p>旧日支配者苏醒的神秘星象时刻。当宇宙群星回到特定排列，沉没的拉莱耶将重新浮出海面，人类习以为常的脆弱秩序便会迎来终结。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 标签页 3：作品溯源与精选推荐 -->
+    <section class="tab-panel" id="panel-recs" role="tabpanel">
+      <div class="origin-spotlight">
+        <span class="origin-tag">精确溯源 · 你提到的作品找到了</span>
+        <h2>《根本没有这种副本》／ 原著《恐怖游戏：开局皮嫁骨吓哭全球！》</h2>
+        <p style="font-size:0.93rem;color:#e6e1d6;">
+          你的记忆非常准！你刷到的热门漫剧叫<strong>《根本没有这种副本》</strong>，它改编自番茄小说上的超高热度悬疑脑洞作品，你隐约记得的“天拜”正是书中极具冲击力的高能副本——<strong>《天拜我》</strong>。
+        </p>
+
+        <div class="origin-grid">
+          <div class="origin-kv">
+            <div class="k">漫剧常用片名</div>
+            <div class="v">《根本没有这种副本》<br /><span style="font-weight:400;font-size:0.82rem;color:var(--text-muted);">红果短剧、抖音、B站等热播 AI 漫剧 / 动态漫（已推出多季）</span></div>
+          </div>
+          <div class="origin-kv">
+            <div class="k">番茄小说原著</div>
+            <div class="v">《恐怖游戏：开局皮嫁骨吓哭全球！》<br /><span style="font-weight:400;font-size:0.82rem;color:var(--text-muted);">作者：芝士黑桃 ｜ 无女主 / 国运对抗 / 副本设计师流</span></div>
+          </div>
+          <div class="origin-kv">
+            <div class="k">常见别称 / 副标题</div>
+            <div class="v">《皮嫁骨！三世镜！天拜我！烂肉佛》<br /><span style="font-weight:400;font-size:0.82rem;color:var(--text-muted);">直接由书中最出圈的几个中式邪典副本名串联而成</span></div>
+          </div>
+        </div>
+
+        <div class="origin-clue">
+          <strong>“天拜”线索揭秘：</strong>原著核心设定为“全球国运恐怖游戏”，大夏遭遇十连败、传统怪谈被外国研究透彻时，主角<strong>林夜</strong>成为大夏最后的设计师，反手手搓出一批极硬核的中式邪典副本。其中的<strong>《天拜我》</strong>核心意象是“凡人僭越神明”——登顶泰山将香炉倒立，以诡异仪式强行扭转天地秩序，寓意不再是人敬天，而是<strong>“天在拜我”</strong>。它和《皮嫁骨》《三世镜》《烂肉佛》一起，把中式民俗怪谈的阴森感与克苏鲁式“不可名状的精神压迫感”揉合得很出彩。
+        </div>
+      </div>
+
+      <div id="recsContainer"></div>
+    </section>
+
+    <footer class="footer-note">
+      <p><strong>《旧日密典 · 克苏鲁神话人物全图鉴》</strong> · 公开在线典藏版（18 位暗黑漫画风立绘 · 支持 SAN 值互动）</p>
+      <p>内容依据 H.P. 洛夫克拉夫特及克苏鲁神话公共设定整理，已明确标注“原著”与“后世衍生/二创”边界 · 角色立绘为暗黑诡异漫画风 AI 定制生成。</p>
+    </footer>
+  </main>
+
+  <!-- 角色详情弹窗 -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitleCn">
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <div class="modal-nav-group">
+          <button type="button" class="modal-btn" id="modalPrevBtn">← 上一位</button>
+          <button type="button" class="modal-btn" id="modalNextBtn">下一位 →</button>
+          <span id="modalCounter" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-dim);margin-left:6px;">01 / 18</span>
+        </div>
+        <button type="button" class="modal-btn modal-close" id="modalCloseBtn">关闭 (Esc)</button>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- 理智检定 Toast -->
+  <div class="san-toast" id="sanToast" role="status" aria-live="polite">
+    <div class="san-toast-title" id="sanToastTitle">SAN CHECK</div>
+    <div class="san-toast-body" id="sanToastBody"></div>
+  </div>
+
+  <script>
+    const FACTIONS = {
+      outer: { label: "外神", badgeClass: "badge-outer" },
+      great: { label: "旧日支配者", badgeClass: "badge-great" },
+      elder: { label: "旧神", badgeClass: "badge-elder" },
+      race:  { label: "异种与眷族", badgeClass: "badge-race" },
+      human: { label: "禁忌人类", badgeClass: "badge-human" }
+    };
+
+    const ENTITIES = [
+      {
+        id: "azathoth",
+        num: "01",
+        name: "阿撒托斯",
+        en: "Azathoth",
+        faction: "outer",
+        title: "盲目痴愚之神 · 原初混沌之核",
+        tagline: "宇宙最深处的无意识混沌核心，群神奏响怪诞笛鼓只为哄祂安眠。",
+        danger: "EX · 宇宙终结级",
+        sanCode: "1D10 / 1D100",
+        sanCost: 14,
+        firstAppearance: "《寻梦卡达斯》（H.P. 洛夫克拉夫特，1927 稿）",
+        domain: "宇宙中心 / 无序深渊的王座",
+        image: "./images/azathoth.webp",
+        appearance: "没有固定几何形体，如同一团在黑洞深渊中心疯狂翻涌、膨胀又坍缩的庞大暗影旋涡与扭曲星云。阴影褶皱间偶现苍白微光的复眼与虚空触须；外围漂浮着一圈面目模糊、披着兜帽的低阶外神，不知疲倦地吹奏诡异的长笛与敲击暗哑之鼓。",
+        power: "整个克苏鲁神话体系的顶点，象征绝对的“无序”“原初”与“万物源头”。祂本身代表超越人类因果逻辑的混沌能量，既非物质也非纯粹精神，一切物理定律在祂身边都毫无意义。",
+        attitude: "绝对的“盲目与痴愚”——祂没有理智、没有情感、没有善恶观念，甚至不知道人类与宇宙的存在。祂并非邪恶反派，纯粹是冷漠而狂暴的宇宙奇点。",
+        quote: "“在宇宙之外那片无法想象、毫无光亮的深渊中心，盲目痴愚之神阿撒托斯在令人作呕的闷鼓与尖细笛声中疯狂翻滚。”",
+        canonNote: "漫剧与网文里极其震撼的设定——“整个宇宙只是阿撒托斯的一场梦，一旦祂醒来宇宙便瞬间熄灭”——严格来说并非洛夫克拉夫特亲笔原话，而是后世衍生体系融合了印度教/敦萨尼勋爵意象后广为流传的经典二创设定。",
+        relations: ["yog-sothoth", "nyarlathotep", "shub-niggurath", "cthulhu"]
+      },
+      {
+        id: "yog-sothoth",
+        num: "02",
+        name: "犹格·索托斯",
+        en: "Yog-Sothoth",
+        faction: "outer",
+        title: "万物归一者 · 门与钥匙",
+        tagline: "时间与空间的终极化身，既是通往异维度的门，也是开启它的钥匙。",
+        danger: "EX · 时空全知级",
+        sanCode: "1D10 / 1D100",
+        sanCost: 13,
+        firstAppearance: "《查尔斯·德克斯特·沃德事件》（H.P. 洛夫克拉夫特，1927 稿）",
+        domain: "时空夹缝 / 所有维度的交汇点",
+        image: "./images/yog-sothoth.webp",
+        appearance: "在人类勉强能捕捉到的残像中，祂常显现为一群不断聚散、闪烁着虹彩幽光的悬浮球体与碎裂镜面几何体。透过半透明的球壁，窥视者甚至能看见旋转的星系、停滞的钟表齿轮以及通向陌生纪元的门扉。",
+        power: "掌管过去、现在、未来与所有空间维度。祂是全知全视的边界存在——任何跨越时间线、打开异世界传送门或召唤外神的禁忌仪式，本质上都是在叩响犹格·索托斯的门。",
+        attitude: "整体冷漠超然，但相较于毫无理智的阿撒托斯，祂具备某种不可测度的高维智慧。在极少数故事（如《敦威治恐怖事件》）中，祂曾回应巫师的仪式，甚至在人间留下了恐怖的子嗣。",
+        quote: "“犹格·索托斯知晓门之所在。犹格·索托斯即门。犹格·索托斯是钥匙，也是门之守护者。”",
+        canonNote: "洛夫克拉夫特曾半开玩笑地把自己描绘成“以犹格·索托斯为中心”的神秘谱系；因此祂常与阿撒托斯并列为神话最顶端的两根支柱。",
+        relations: ["azathoth", "nyarlathotep", "shub-niggurath", "alhazred"]
+      },
+      {
+        id: "nyarlathotep",
+        num: "03",
+        name: "奈亚拉托提普",
+        en: "Nyarlathotep",
+        faction: "outer",
+        title: "伏行之混沌 · 千面之神",
+        tagline: "外神中最懂人心的“乐子神”，热衷披上人皮混迹世间散布疯狂。",
+        danger: "SSS · 欺诈灾厄级",
+        sanCode: "1D10 / 1D100",
+        sanCost: 11,
+        firstAppearance: "《奈亚拉托提普》（H.P. 洛夫克拉夫特，1920）",
+        domain: "人间文明 / 幻梦境 / 群星之间",
+        image: "./images/nyarlathotep.webp",
+        appearance: "号称拥有上千种化身（如“黑法老”“夜吼者”“无貌之神”等）。在人类社会中，祂最爱扮成修长优雅的黑皮肤法老、礼帽绅士或狂热学者；而一旦卸下伪装，其真影会裂开成诡异的三瓣发光触须与无数扭曲微笑的面具。",
+        power: "外神的“信使与灵魂”，同时也是阿撒托斯等盲目外神的执行者。祂精通所有禁忌科技与人类心理，能轻易用几句低语、一场怪诞演出就让整座城市自发陷入癫狂与毁灭。",
+        attitude: "神系里最异类的存在——几乎只有祂真正“在意”人类。祂不急着一口气毁灭地球，而是像顽劣的恶魔导演一样，享受欺骗、蛊惑、挑拨与看人类自毁的过程。",
+        quote: "“于是奈亚拉托提普从埃及走了出来，他皮肤黝黑、身形修长，宛如古埃及的法老。”",
+        canonNote: "正是因为祂“有智慧、爱搞事、能说会道”，在现代漫剧、网文与《潜行吧！奈亚子》等二创里，祂是最容易出场当幕后黑手或混沌喜剧担当的外神。",
+        relations: ["azathoth", "yog-sothoth", "shub-niggurath", "alhazred"]
+      },
+      {
+        id: "shub-niggurath",
+        num: "04",
+        name: "莎布·尼古拉丝",
+        en: "Shub-Niggurath",
+        faction: "outer",
+        title: "森之黑山羊 · 孕育千万子孙之母",
+        tagline: "扭曲而狂暴的原始生命力化身，被无数秘教祭祀的黑暗丰穰之神。",
+        danger: "SSS · 畸变繁衍级",
+        sanCode: "1D10 / 1D100",
+        sanCost: 11,
+        firstAppearance: "《最后的考验》（H.P. 洛夫克拉夫特代笔，1928）",
+        domain: "幽暗原始密林 / 扭曲的异界丰壤之地",
+        image: "./images/shub-niggurath.webp",
+        appearance: "常被描述为一团笼罩密林的庞大漆黑雾云，其中伸出无数盘旋扭曲的山羊巨角、蠕动的阴影触手与踩碎枯枝的巨型羊蹄。祂所经过的林地会疯长出违背自然规律的畸变植物与暗影幼兽。",
+        power: "象征失控、原始、极端的生殖与进化力量。在人类邪教传说中，祭祀祂往往能换来诡异的丰收、延长寿命或召来名为“黑山羊幼崽”的可怖眷族，但代价通常是族群血脉的彻底畸变。",
+        attitude: "虽不像奈亚拉托提普那样热衷耍弄人心，但祂是人类秘教中最常被呼唤和祭拜的外神之一。在后世家族谱系里，祂常被视为宇宙多产的“暗面母神”。",
+        quote: "“赞美孕育千万子孙的森之黑山羊——莎布·尼古拉丝！”",
+        canonNote: "洛夫克拉夫特原著里对祂着墨极少，大多只停留在咒文与敬称中；其“黑山羊角+巨云触手+无数幼崽”的视觉形象主要由后世作家和 CoC 桌游规则书固化下来。",
+        relations: ["azathoth", "yog-sothoth", "nyarlathotep", "cthulhu"]
+      },
+      {
+        id: "ghroth",
+        num: "05",
+        name: "格赫罗斯",
+        en: "Ghroth",
+        faction: "outer",
+        title: "审判之星 · 灾厄天体",
+        tagline: "一颗游荡于深空的锈红色活体星球，睁开巨眼低吟便能唤醒沉睡古神。",
+        danger: "EX · 星球唤醒级",
+        sanCode: "1D10 / 1D100",
+        sanCost: 12,
+        firstAppearance: "《湖中栖息者》（拉姆齐·坎贝尔，1964）",
+        domain: "星际深空 / 太阳系边缘之外",
+        image: "./images/ghroth.webp",
+        appearance: "外观宛如一颗悬浮在死寂深空中的锈红色陨石星球，布满龟裂与铁锈斑痕；当祂逼近某颗生命星球时，地表会缓缓裂开，露出一只横贯天体的巨大暗金色竖瞳，凝视着陷入恐慌的众生。",
+        power: "拥有被称为“星之音乐”的诡异引力与低频共鸣。祂本身不必降落攻击，只需静静掠过某个星系，其歌声便能震醒沉睡在各大行星上的旧日支配者，甚至引发物种大灭绝。",
+        attitude: "如同一台冰冷的宇宙闹钟兼审判钟声。祂不关心脚下蝼蚁的哀嚎，只沿着无人能算尽的轨道漫游，所经之处便意味着“旧日复苏”的倒计时归零。",
+        quote: "“当那颗生锈的赤红星辰睁开眼眸，沉睡于万千世界中的古老噩梦都将一同苏醒。”",
+        canonNote: "格赫罗斯由洛夫克拉夫特之后的重要继承者拉姆齐·坎贝尔创作，现已成为克苏鲁神话“外神阵营”里最具太空巨物压迫感的常客之一。",
+        relations: ["azathoth", "cthulhu", "hastur", "cthugha"]
+      },
+      {
+        id: "cthulhu",
+        num: "06",
+        name: "克苏鲁",
+        en: "Cthulhu",
+        faction: "great",
+        title: "拉莱耶之主 · 沉睡大祭司",
+        tagline: "整个神话体系的绝对门面，在海底古城梦中呼唤全人类陷入疯狂。",
+        danger: "SSS · 文明覆灭级",
+        sanCode: "1D10 / 1D100",
+        sanCost: 10,
+        firstAppearance: "《克苏鲁的呼唤》（H.P. 洛夫克拉夫特，1928）",
+        domain: "南太平洋沉没古城 · 拉莱耶（R'lyeh）",
+        image: "./images/cthulhu.webp",
+        appearance: "山岳般庞大的远古巨兽：章鱼般的触手巨首、覆满湿滑暗绿鳞甲的类人躯干、尖利巨爪，背后展开残破庞大的蝠翼。双眼散发渗人的幽绿磷火，其身体结构介于血肉与某种诡异的非物质之间，即便被撕裂也能迅速重组。",
+        power: "虽按宇宙层级只是“旧日支配者”，却是外神在地球上的“大祭司”。即便陷入死亡般的沉睡，祂的脑电波仍能穿透亿万吨海水，向全世界敏感的艺术家、学者与诗人发射令人崩溃的梦境信号。",
+        attitude: "目前受制于星象与海洋封锁而长眠，等待“群星归位”之日。对人类毫无怜悯，一旦真正苏醒并重掌大地，人类文明将瞬间陷入无休止的狂喜、杀戮与毁灭。",
+        quote: "“在拉莱耶的宅邸中，长眠的克苏鲁候汝入梦。（Ph'nglui mglw'nafh Cthulhu R'lyeh wgah'nagl fhtagn.）”",
+        canonNote: "有趣的是，在原著《克苏鲁的呼唤》里，一艘汽船撞开了祂的脑袋，祂立刻开始重组——但这其实是因为“群星尚未归位”，并不代表人类武器真的能击败克苏鲁。",
+        relations: ["azathoth", "hastur", "dagon", "deep-ones", "elder-things"]
+      },
+      {
+        id: "hastur",
+        num: "07",
+        name: "哈斯塔",
+        en: "Hastur",
+        faction: "great",
+        title: "黄衣之王 · 不可名状者",
+        tagline: "切勿轻易念出其真名——双日落下的卡尔克萨废墟里，黄袍缓缓飘动。",
+        danger: "SSS · 认知污染级",
+        sanCode: "1D10 / 1D100",
+        sanCost: 10,
+        firstAppearance: "《牧羊人海塔》（安布罗斯·比尔斯，1893）/ 后融入神话",
+        domain: "异界古城卡尔克萨 / 毕宿五附近的哈利湖",
+        image: "./images/hastur.webp",
+        appearance: "最经典的形象是身披破烂飘动硫磺色黄袍的高大无面剪影（“黄衣之王”），兜帽深处一片漆黑，隐约透出一张苍白诡异的无表情假面。祂常伴随着扭曲的符号“黄印”以及一部能让人发疯的剧本《黄衣之王》现身。",
+        power: "擅长精神支配、模因级认知污染与文化侵蚀。只要直视“黄印”、阅读那部受诅咒的戏剧或屡次呼唤祂的名讳，人的理智就会在优雅而令人战栗的幻觉中一点点瓦解。",
+        attitude: "带着一种病态的艺术感与腐朽贵族气质。祂不像深海巨兽那样用蛮力碾压，更喜欢让受害者在“剧场与宿命”的错觉里亲手拥抱疯狂。",
+        quote: "“沿着湖岸，奇异的星辰升起，双日渐渐沉没在哈利湖的黑波之下……唯有卡尔克萨依然静默。”",
+        canonNote: "“黄衣之王”最初源自罗伯特·钱伯斯 1895 年的奇幻恐怖集，“哈斯塔”源自比尔斯，后由洛夫克拉夫特轻笔串联，并被德雷斯正式确立为克苏鲁的“元素宿敌”（风 vs 水，但原著并无此元素对战设定）。",
+        relations: ["cthulhu", "nyarlathotep", "ghroth", "alhazred"]
+      },
+      {
+        id: "cthugha",
+        num: "08",
+        name: "克图格亚",
+        en: "Cthugha",
+        faction: "great",
+        title: "爆燃者 · 活体火焰",
+        tagline: "如同失控的微型恒星在夜空中咆哮，所过之处一切化作焦土。",
+        danger: "SS · 恒星焚灭级",
+        sanCode: "1D6 / 1D20",
+        sanCost: 8,
+        firstAppearance: "《暗之栖者》（奥古斯特·德雷斯，1944）",
+        domain: "北落师门星系（Fomalhaut）",
+        image: "./images/cthugha.webp",
+        appearance: "一团巨大无匹、不断沸腾翻滚的等离子活体烈焰漩涡。炽白与暗橙色火舌如日珥触手般向四周甩射，在夜空下仿佛突然降临的第二颗疯狂太阳，滚烫灰烬与粗重黑烟蔽天。",
+        power: "极致的热能与毁灭性光焰。当祭司在北落师门升起之夜吟诵咒语呼唤祂时，无数名为“炎之精”的火焰眷族会如流星雨般砸落大地，焚毁一切阻挡物——甚至对其他古老存在也具极大威胁。",
+        attitude: "狂暴、无差别、纯粹的破坏本能。召唤克图格亚就像为了赶走客厅里的老鼠而引爆一颗小型核弹——敌人或许烧没了，召唤者自己也十有八九灰飞烟灭。",
+        quote: "“自北落师门深处呼啸而来的并非星光，而是一团拥有饥饿意志的活体太阳。”",
+        canonNote: "克图格亚是由德雷斯创立的“元素派”旧日支配者（代表火属性，用以制衡克苏鲁派系与奈亚拉托提普），因为视觉张力极强，在 CoC 模组与奇幻网文里人气颇高。",
+        relations: ["nyarlathotep", "ithaqua", "cthulhu", "ghroth"]
+      },
+      {
+        id: "ithaqua",
+        num: "09",
+        name: "伊塔库亚",
+        en: "Ithaqua",
+        faction: "great",
+        title: "风行者 · 冰原雪行巨兽",
+        tagline: "在极北暴风雪的嘶吼中悄然逼近，留下一双冰冷刺骨的猩红双眸。",
+        danger: "SS · 极地猎杀级",
+        sanCode: "1D6 / 1D20",
+        sanCost: 8,
+        firstAppearance: "《穿越寒风之物》（奥古斯特·德雷斯，1941）",
+        domain: "极北荒原、西伯利亚雪原与永冻冰盖",
+        image: "./images/ithaqua.webp",
+        appearance: "极高大瘦削的人形巨影，身躯仿佛由寒霜、锋利冰棱与枯萎雪雾凝聚而成，头顶伸展出如巨大鹿角般的骸骨轮廓。祂的面孔隐匿在墨黑风雪里，唯有两颗燃烧着寒意的猩红双眸穿透暴雪。",
+        power: "掌控极寒气流、暴风雪与长距离极速飞行。任何迷失在北境风雪中的旅人都可能被祂卷入高空，拖行至冻死或沦为疯狂的信徒——也是民间传说“温迪戈”怪谈的重要灵感来源。",
+        attitude: "冷酷、孤独且充满捕猎本能。比起端坐神坛受人跪拜，祂更热衷在无人雪原上默默尾随濒临失温的生灵，一点点吞噬他们的希望与理智。",
+        quote: "“别听暴风雪里的呼喊，那是踩在冰云之上的长腿巨影在点你的名字。”",
+        canonNote: "由德雷斯创造，是连接克苏鲁神话与北美原住民“温迪戈（Wendigo）”寒冬怪谈的桥梁角色。",
+        relations: ["hastur", "cthugha", "elder-things", "shoggoth"]
+      },
+      {
+        id: "dagon",
+        num: "10",
+        name: "达贡",
+        en: "Dagon",
+        faction: "great",
+        title: "深海父神 · 深潜者之王",
+        tagline: "盘踞在深海巨石祭坛旁的庞然鱼人神明，亦是海港小镇噩梦的源头。",
+        danger: "S · 海域霸主级",
+        sanCode: "1D4 / 1D20",
+        sanCost: 6,
+        firstAppearance: "《达贡》（H.P. 洛夫克拉夫特，1919）",
+        domain: "太平洋深海海沟 / 印斯茅斯暗礁海域",
+        image: "./images/dagon.webp",
+        appearance: "极其庞大、宛如巨型鱼蛙混合体的两栖古神。体表覆满湿滑暗绿鳞片与厚重藤壶，背生尖锐背鳍，拥有无眼睑的鼓胀冷眼与宽大带蹼利爪，常匍匐在雕刻着奇异浮雕的远古巨石碑旁。",
+        power: "拥有极强的物理怪力与号令整个深潜者族群的权威。与“海德拉之母”共同统率深海鱼人文明，通过与人类港口秘密通婚、赐予黄金与鱼获来缓慢扩张势力。",
+        attitude: "相对于更高维度的外神，达贡的行为逻辑更容易被人类理解：信仰、交易、血脉融合与静待克苏鲁复苏。但这份“可交易”背后隐藏着令人毛骨悚然的种族异化。",
+        quote: "“我看到那只巨大的怪物抱住巨石碑，低头用那双毫无人类情感的眼眸望向沉寂的海面。”",
+        canonNote: "在设定界一直有个小争议：达贡究竟算“极古老庞大的深潜者之王”，还是真正的“旧日支配者”？多数现代图鉴将祂归入下位旧日支配者。",
+        relations: ["cthulhu", "deep-ones", "shoggoth"]
+      },
+      {
+        id: "atlach-nacha",
+        num: "11",
+        name: "阿特拉克·纳克亚",
+        en: "Atlach-Nacha",
+        faction: "great",
+        title: "织网巨蛛神 · 深渊渡桥者",
+        tagline: "在无底裂谷之上永不停歇地编织银色蛛网——网成之日，便是末日之时。",
+        danger: "SS · 梦境织网级",
+        sanCode: "1D6 / 1D20",
+        sanCost: 7,
+        firstAppearance: "《七重诅咒》（克拉克·阿什顿·史密斯，1934）",
+        domain: "沃尔玛德雷斯山底深渊 / 幻梦境裂谷",
+        image: "./images/atlach-nacha.webp",
+        appearance: "一头体如巨殿的漆黑蜘蛛神明，节肢如黑曜石长矛般纤细锋利；最令人毛骨悚然的是祂那颗前端——生有一张苍白、悲悯又极度诡异的类人面孔，周围环绕着多只冷冽黑暗的复眼。",
+        power: "祂所编织的闪烁惨白银光的巨型蛛网，是跨越清醒世界与幻梦境深渊的神秘桥梁。同时祂统御着“冷蛛”族群，擅长用沉静的视线洞穿来访者的恐惧。",
+        attitude: "沉默、执拗、几乎不受外界打扰。只要人类不主动闯入深渊打断织网，祂通常连头都懒得抬一下——可传说一旦那张桥网彻底完工，末日便会瞬间降临。",
+        quote: "“在人类遗忘的深渊底下，祂低垂着苍白而悲伤的人面，一刻不停地吐出连接梦与现实的冷白丝线。”",
+        canonNote: "由洛夫克拉夫特挚友克拉克·阿什顿·史密斯创造，是神话谱系中极少数带着“冷峻悲剧美感”的非人古神。",
+        relations: ["bast", "nodens", "nyarlathotep"]
+      },
+      {
+        id: "nodens",
+        num: "12",
+        name: "诺登斯",
+        en: "Nodens",
+        faction: "elder",
+        title: "深渊大帝 · 猎手旧神",
+        tagline: "立于巨型贝壳战车之上的白发古神，常带着无面翼兽在暗夜中狩猎古神。",
+        danger: "S · 旧神威严级",
+        sanCode: "1D3 / 1D10",
+        sanCost: 4,
+        firstAppearance: "《雾中奇屋》（H.P. 洛夫克拉夫特，1926 稿）",
+        domain: "幻梦境大深渊 / 暗夜海崖",
+        image: "./images/nodens.webp",
+        appearance: "罕见的近似古典神明威严形象——苍老却伟岸的白发长须古神，身披古老的暗银海战甲袍，手执古朴长矛，傲立于由奇异深海生物拉动的巨大贝壳战车之上。身旁盘旋着漆黑无面、生有双角的翼兽“夜魇”。",
+        power: "幻梦境深渊的统治者之一，能号令“夜魇”军团在梦境与现实边缘巡猎。对旧日支配者及其狂热仆从极具敌意，曾在关键时刻击退甚至惊走奈亚拉托提普的阴谋。",
+        attitude: "神话里极少数对人类“相对友善”的高位存在，偶尔会出手救下误入绝境的旅人。但这份帮助更多源自猎手对猎物的趣味与维持古老平衡的偏好，绝非无条件慈爱。",
+        quote: "“古老的深渊之主驱驾贝壳战车划破雷云，在群星之间吹响了狩猎古神的号角。”",
+        canonNote: "诺登斯的原型来自古代凯尔特海神，是洛夫克拉夫特本人在幻梦境系列里写过的极少数“愿意伸出援手”的高位存在。",
+        relations: ["bast", "nyarlathotep", "atlach-nacha", "cthulhu"]
+      },
+      {
+        id: "bast",
+        num: "13",
+        name: "巴斯特",
+        en: "Bast",
+        faction: "elder",
+        title: "猫之女神 · 幻梦境守护者",
+        tagline: "静坐于幽月石柱神殿的黑猫神明，守护梦境安宁，也惩罚一切欺凌生灵之徒。",
+        danger: "A · 神秘守护级",
+        sanCode: "0 / 1D6",
+        sanCost: 2,
+        firstAppearance: "《乌撒的猫》意象延展 / 衍生融入",
+        domain: "幻梦境 · 乌撒神殿 / 古老暗夜城邦",
+        image: "./images/bast.webp",
+        appearance: "古埃及风貌的猫首人身神秘女神，身披黑金纹饰沉重长袍，端坐于月光倾泻的破败石柱神殿王座之上。一双如琥珀般发亮的猫眼凝视黑暗，裙摆四周蹲踞着无数瞳孔闪烁微光的黑猫剪影。",
+        power: "拥有统帅幻梦境与现实世界一切猫族的能力，擅长隐秘穿梭、破除幻象与追踪隐藏在阴影里的邪恶巫师。传闻曾保护人类梦境免受外神低语的全面侵蚀。",
+        attitude: "优雅、疏离、极其护短。只要你敬重猫儿与梦境的静谧，祂或许会默默庇佑你度过长夜；若敢贸然亵渎，成群的黑猫将在无声中赐予最冷酷的清算。",
+        quote: "“在乌撒，没有人敢杀害一只猫——因为月光下的女神正透过每一双琥珀瞳孔凝视着人间。”",
+        canonNote: "原型为古埃及猫神巴斯特。洛夫克拉夫特本人是铁杆“猫控”，他在《乌撒的猫》与《寻梦卡达斯》中把猫写成极具神秘灵性、能跃上月球的超凡生灵。",
+        relations: ["nodens", "atlach-nacha", "nyarlathotep"]
+      },
+      {
+        id: "deep-ones",
+        num: "14",
+        name: "深潜者",
+        en: "Deep Ones",
+        faction: "race",
+        title: "印斯茅斯鱼人眷族 · 深海永生者",
+        tagline: "隐匿于破败雾港的半人半鱼海族，以黄金与鱼获为饵与人类秘密通婚。",
+        danger: "B · 群体感染级",
+        sanCode: "1 / 1D6",
+        sanCost: 4,
+        firstAppearance: "《印斯茅斯之影》（H.P. 洛夫克拉夫特，1931 稿）",
+        domain: "全球深海海底都市 / 衰败海岸小镇印斯茅斯",
+        image: "./images/deep-ones.webp",
+        appearance: "佝偻前倾的两栖人形怪物：灰绿色湿滑鳞皮、鼓胀无眼睑的死鱼眼、颈部两侧不断开合的鳃裂，手脚生有厚蹼与利爪。人类混血儿在青年时期尚似常人，但随年岁增长会逐渐显现“印斯茅斯相貌”，最终彻底褪变入海。",
+        power: "在深海中近乎“永生”（除非死于暴力外伤），能建造宏伟的水下巨石城邦，侍奉达贡、海德拉之母与克苏鲁。单个威胁不算毁天灭地，但庞大的族群渗透力令人窒息。",
+        attitude: "精明而冷血的海洋氏族。他们未必一见面就扑杀人类，有时更乐于用财富与暗夜交易把整个衰败港口改造成自己繁衍血脉的温室。",
+        quote: "“直到某个潮湿的深夜，我终于对着镜子看清——自己再也无法闭上那双越来越像鱼的眼睛。”",
+        canonNote: "《印斯茅斯之影》是洛夫克拉夫特悬疑节奏最紧凑、画面感最强的中篇之一，也是现代大量“诡异海边小镇”题材的鼻祖。",
+        relations: ["dagon", "cthulhu", "shoggoth"]
+      },
+      {
+        id: "shoggoth",
+        num: "15",
+        name: "修格斯",
+        en: "Shoggoth",
+        faction: "race",
+        title: "失控的万眼原生质 · 叛逆仆从",
+        tagline: "如失控地铁列车般在冰窟中狂涌的漆黑血肉海啸，表面鼓满窥视的苍白眼球。",
+        danger: "S · 物理粉碎级",
+        sanCode: "1D6 / 1D20",
+        sanCost: 7,
+        firstAppearance: "《疯狂山脉》（H.P. 洛夫克拉夫特，1931 稿）",
+        domain: "南极冰下史前古城隧道 / 深海渊薮",
+        image: "./images/shoggoth.webp",
+        appearance: "没有固定轮廓的巨型漆黑粘稠原生质浪潮，直径可达数米至数十米，闪烁着油污般的暗紫与幽绿虹彩。它推进时会不断在体表临时挤出、爆裂并重组出数十只散发苍白磷光的诡异眼球与发声器官。",
+        power: "原本是“古老者”用基因工程制造的万能生物苦力，能按指令变形出任意工具或触肢，力大无穷且几乎免疫常规枪械打击；后来演化出自我意识并反噬了曾经的造物主。",
+        attitude: "充满对压迫者的狂暴怨恨与原始饥饿。在南极冰窟深处，它一边高速追杀闯入者，一边用拙劣模仿古老者笛音的诡异嗓音嘶吼着：“泰凯莉-莉！”",
+        quote: "“泰凯莉-莉！泰凯莉-莉！那团像地铁列车般巨大的黑色恶梦，拖着无数浮现又消散的发光眼睛朝我们扑来。”",
+        canonNote: "修格斯不仅是克苏鲁恐怖的经典意象，也常被科幻读者看作早期“人造生命觉醒反噬造物主”的暗黑先驱。",
+        relations: ["elder-things", "cthulhu", "dagon", "deep-ones"]
+      },
+      {
+        id: "hounds-of-tindalos",
+        num: "16",
+        name: "廷达罗斯猎犬",
+        en: "Hounds of Tindalos",
+        faction: "race",
+        title: "时空夹角猎手 · 锐角追逐者",
+        tagline: "千万别躲在带直角的房间里——一旦惊动了它们，它们会从墙角爬出来。",
+        danger: "A+ · 时空追杀级",
+        sanCode: "1D3 / 1D20",
+        sanCost: 6,
+        firstAppearance: "《廷达罗斯猎犬》（弗兰克·贝尔克纳普·朗，1929）",
+        domain: "时间起点的锐角维度 / 任何小于 120° 的几何夹角",
+        image: "./images/hounds-of-tindalos.webp",
+        appearance: "瘦削、扭曲且毫无血肉美感的暗影猎犬轮廓，骨感躯干笼罩在诡异的蓝紫色烟雾中，口中拖着细长中空的异形长舌。它们现身时，四周墙角与天花板的直角仿佛碎裂的玻璃般扭曲崩解。",
+        power: "能在时间与空间的夹角中自由穿梭。凡是借助禁药或法术窥探远古时空、越界穿越的人类，都会被它们死死锁定——除非整个人待在完全没有锐角与直角的纯圆形空间里。",
+        attitude: "不死不休的时空清道夫。它们既不听命于普通人类巫师，也不讲任何道理，一旦嗅到“越界旅者”的气味，就会跨过千万年将目标追杀至死。",
+        quote: "“它们居住在时间的锐角之中，而我们人类，恰恰被困在曲线的世界里……快把所有墙角都抹平！”",
+        canonNote: "该设定由洛夫克拉夫特圈子里的好友朗创作，“用几何角度（直角 vs 曲线）限制怪物降临”极具科幻诡异美感，后来被无数无限流与规则怪谈借鉴。",
+        relations: ["yog-sothoth", "alhazred"]
+      },
+      {
+        id: "elder-things",
+        num: "17",
+        name: "古老者",
+        en: "Elder Things",
+        faction: "race",
+        title: "南极史前星头文明 · 远古科学家",
+        tagline: "在人类尚未诞生的亿万年前，它们已用石造巨城统治地球并创造了修格斯。",
+        danger: "A · 史前科技级",
+        sanCode: "0 / 1D6",
+        sanCost: 3,
+        firstAppearance: "《疯狂山脉》（H.P. 洛夫克拉夫特，1931 稿）",
+        domain: "南极冰原深处的黑色巨石遗迹",
+        image: "./images/elder-things.webp",
+        appearance: "极具异星科幻感的奇特生物：约两米高的桶状五边形纵棱躯干，顶端绽放海星般的五角放射状头冠与细长眼柄，躯干两侧生长着可以折叠的膜状翼翅与灵活纤维触须。",
+        power: "拥有极其发达的生物工程、建筑学与星际航行科技。它们在远古地球上不仅建起巍峨的南极巨城，还曾与克苏鲁眷族爆发旷日持久的大战——传说地球早期原始生命甚至源自它们的实验副产物。",
+        attitude: "洛夫克拉夫特笔下最具“悲剧文明感”的非人种族。它们冷峻、理性、求知欲强，虽与人类形态截然不同，作者却感叹：“无论它们曾做过什么，它们终究是像我们一样的科学探索者。”",
+        quote: "“天哪，它们毕竟是人！是与我们一样在茫茫宇宙中挣扎、建造、衰亡的古老智慧生灵。”",
+        canonNote: "虽然长相极端诡异，但在《疯狂山脉》结局里，它们反而是提醒读者“外星存在并非纯粹邪恶”的最动人一笔。",
+        relations: ["shoggoth", "cthulhu", "ithaqua"]
+      },
+      {
+        id: "alhazred",
+        num: "18",
+        name: "阿卜杜拉·阿尔哈兹莱德",
+        en: "Abdul Alhazred",
+        faction: "human",
+        title: "“疯狂的阿拉伯人” · 《死灵之书》作者",
+        tagline: "亲手揭开禁忌宇宙一角的凡人先知，留下足以令后世学者集体发疯的魔导书。",
+        danger: "B · 禁忌知识源头",
+        sanCode: "0 / 1D4",
+        sanCost: 5,
+        firstAppearance: "《猎犬》（H.P. 洛夫克拉夫特，1924）",
+        domain: "公元 8 世纪的也门萨那、大马士革与巴比伦废墟",
+        image: "./images/alhazred.webp",
+        appearance: "身披破旧阿拉伯长袍的中世纪学者，面容消瘦苍白、双目因窥见太多无法承载的真相而永远睁大，带着既惊恐又痴迷的神经质神色。双手死死抱住一本黑皮包覆、带有暗沉铜扣的厚重古籍，身后石墙上的烛影仿佛化作窥视的触手与眼睛。",
+        power: "本质仍是血肉凡人，却靠着极端的执着与疯狂游历无名沙漠、巴比伦地下废墟与孟菲斯墓穴，写就了克苏鲁宇宙最危险的典籍《阿尔·阿吉夫》（即拉丁译本《死灵之书》）。",
+        attitude: "既是可悲的受害者，也是所有灾难的间接推手。他据称在也门大马士革的青天白日下，于众目睽睽之间被某只“看不见的恐怖怪物”活生生撕裂吞噬。",
+        quote: "“那永恒长眠的并非死去，在奇诡的万古之中，就连死亡本身也会消逝。”",
+        canonNote: "完全是洛夫克拉夫特虚构的文学人物，最早甚至源自他童年读《一千零一夜》时随口编的笔名；却因为设定过于逼真，至今仍经常有读者误以为《死灵之书》真实存在。",
+        relations: ["yog-sothoth", "nyarlathotep", "cthulhu", "hastur", "hounds-of-tindalos"]
+      }
+    ];
+
+    const REC_CATEGORIES = [
+      {
+        title: "一、中式克系 / 诡异副本高燃网文",
+        sub: "最贴近《根本没有这种副本》的爽感、脑洞与中式邪典氛围",
+        items: [
+          {
+            title: "《道诡异仙》",
+            author: "狐尾的笔",
+            tags: ["中式克系", "精神错位", "修仙诡异"],
+            desc: "主角李火旺在“精神病院”与“诡谲修仙界”之间反复横跳，到底哪一边才是真实？把中式民俗恐惧、道教畸变意象与掉 SAN 绝望感写到了极致。",
+            level: "克系浓度 ★★★★★",
+            fit: "喜欢癫狂反转与民俗邪典"
+          },
+          {
+            title: "《诡秘之主》",
+            author: "爱潜水的乌贼",
+            tags: ["西幻克系", "序列体系", "封神群像"],
+            desc: "将克苏鲁的“失控与疯狂”、维多利亚蒸汽朋克与严谨的 22 条魔药序列体系完美融合，宏大严密，堪称中文网文克系巅峰之一。",
+            level: "克系浓度 ★★★★☆",
+            fit: "喜欢庞大世界观与伏笔回收"
+          },
+          {
+            title: "《十日终焉》",
+            author: "杀虫队队员（番茄）",
+            tags: ["高能副本", "智斗规则", "无女主"],
+            desc: "同属番茄小说现象级爆款。十天一次轮回的绝望游戏，每场生肖裁判设计的规则副本都压迫感拉满，极度适合连刷。",
+            level: "诡异浓度 ★★★★☆",
+            fit: "喜欢规则解密与高燃反转"
+          },
+          {
+            title: "《我的治愈系游戏》",
+            author: "我会修空调",
+            tags: ["微恐悬疑", "双重世界", "温情反差"],
+            desc: "主角韩非进入一款极其阴间的深层世界“治愈系”游戏，用喜剧演员的脑回路把恐怖鬼怪副本玩出既惊悚又治愈的独特味道。",
+            level: "诡异浓度 ★★★☆☆",
+            fit: "想看恐怖副本但怕太压抑"
+          },
+          {
+            title: "《深海余烬》",
+            author: "远瞳",
+            tags: ["海洋克系", "幽灵船", "宏大谜团"],
+            desc: "迷雾无尽海、古老幽灵船“失乡号”、诡异失真的现代都市投影……氛围极其克苏鲁，却又自带稳健爽快的探索节奏。",
+            level: "克系浓度 ★★★★☆",
+            fit: "喜欢深海迷雾与古神秘辛"
+          }
+        ]
+      },
+      {
+        title: "二、克苏鲁神话原著入坑必读",
+        sub: "篇幅大多是中短篇，读完最快建立真正的“洛氏宇宙恐怖”画面感",
+        items: [
+          {
+            title: "《克苏鲁的呼唤》",
+            author: "H.P. 洛夫克拉夫特",
+            tags: ["原著", "短篇", "必读入门"],
+            desc: "神话的开山图腾：从一尊泥塑小像、一场全球同步噩梦，一步步揭开海底沉城拉莱耶与克苏鲁的真容。",
+            level: "原汁原味 ★★★★★",
+            fit: "第一次读克苏鲁原著"
+          },
+          {
+            title: "《印斯茅斯之影》",
+            author: "H.P. 洛夫克拉夫特",
+            tags: ["原著", "中篇", "悬疑逃亡"],
+            desc: "洛氏最像惊悚电影的一篇：破败雾港、怪异鱼脸镇民、深夜旅馆破门围捕，逃生节奏和血脉反转让人寒毛直竖。",
+            level: "原汁原味 ★★★★★",
+            fit: "喜欢节奏紧凑的悬疑惊悚"
+          },
+          {
+            title: "《疯狂山脉》",
+            author: "H.P. 洛夫克拉夫特",
+            tags: ["原著", "中长篇", "科幻巨物"],
+            desc: "南极科考队在冰封高峰背后发现了亿万年前的古老者巨城与失控的修格斯，巨物恐惧与远古史诗感极强。",
+            level: "原汁原味 ★★★★★",
+            fit: "喜欢南极探险与史前文明"
+          },
+          {
+            title: "《敦威治恐怖事件》",
+            author: "H.P. 洛夫克拉夫特",
+            tags: ["原著", "中篇", "外神降临"],
+            desc: "偏僻山村、畸变少年、偷取《死灵之书》的阴谋与看不见的巨大怪物，直观展现外神犹格·索托斯的压迫力。",
+            level: "原汁原味 ★★★★★",
+            fit: "想了解《死灵之书》与外神"
+          }
+        ]
+      },
+      {
+        title: "三、暗黑诡异漫画与动漫",
+        sub: "最接近本图鉴视觉风格的纸上噩梦与反差动画",
+        items: [
+          {
+            title: "《洛夫克拉夫特杰作集》",
+            author: "田边刚（漫画）",
+            tags: ["硬核漫画", "高还原度", "极佳画工"],
+            desc: "公认最忠实也最震撼的克苏鲁漫画改编，精细阴郁的排线把《疯狂山脉》《印斯茅斯之影》的巨物压迫感画活了。",
+            level: "暗黑指数 ★★★★★",
+            fit: "喜欢本图鉴暗黑写实漫风"
+          },
+          {
+            title: "《漩涡》/《地狱星》",
+            author: "伊藤润二（漫画）",
+            tags: ["日式怪奇", "宇宙恐怖", "掉SAN"],
+            desc: "虽然不是严格意义上的克苏鲁神话，但《漩涡》的集体疯魔小镇与《地狱星》的吞噬星球活体巨眼，堪称日式宇宙恐怖巅峰。",
+            level: "暗黑指数 ★★★★★",
+            fit: "偏爱诡异脑洞与强烈冲击"
+          },
+          {
+            title: "《潜行吧！奈亚子》",
+            author: "逢空万太 / 动画",
+            tags: ["反差喜剧", "玩梗向", "轻量"],
+            desc: "把恐怖至极的外神奈亚拉托提普、克图格亚、哈斯塔娘化并改造成沙雕恋爱日常，满屏都是懂行人才会笑出的神话老梗。",
+            level: "轻松指数 ★★★★★",
+            fit: "看完压抑故事想换换口味"
+          }
+        ]
+      },
+      {
+        title: "四、克系高分影视与游戏",
+        sub: "沉浸式体验“知道得越多，理智越崩溃”的绝望美学",
+        items: [
+          {
+            title: "《迷雾》（The Mist）",
+            author: "弗兰克·德拉邦特（2007 电影）",
+            tags: ["电影", "巨物恐惧", "神级结局"],
+            desc: "浓雾笼罩小镇，雾中潜伏着人类无法理解的巨大异界生物；人性的崩溃与震撼到让人久久失语的结局极其洛氏。",
+            level: "压迫指数 ★★★★★",
+            fit: "喜欢绝望悬疑与人性群像"
+          },
+          {
+            title: "《湮灭》（Annihilation）",
+            author: "亚历克斯·加兰（2018 电影）",
+            tags: ["电影", "不可名状", "科幻惊悚"],
+            desc: "异星“微光区域”悄然改写一切生物的基因与折射规律，它没有恶意，只是冷漠地同化一切——极具现代宇宙主义气质。",
+            level: "克系浓度 ★★★★☆",
+            fit: "喜欢视听诡美与科幻留白"
+          },
+          {
+            title: "《灯塔》（The Lighthouse）",
+            author: "罗伯特·艾格斯（2019 电影）",
+            tags: ["电影", "黑白质感", "心理崩溃"],
+            desc: "孤岛、海雾、老旧灯塔与两名逐步被猜忌、幻觉与海洋神话吞噬的守塔人，宛如一卷会动的暗黑蚀刻版画。",
+            level: "诡异浓度 ★★★★☆",
+            fit: "喜欢极致的暗黑压抑美学"
+          },
+          {
+            title: "《血源诅咒》（Bloodborne）",
+            author: "FromSoftware（主机游戏）",
+            tags: ["动作神作", "哥特克系", "神明真相"],
+            desc: "表面是维多利亚哥特风猎杀狼人，随着“灵视”提升你会逐渐看清挂在教堂屋顶上、一直俯视人类的不可名状古神。",
+            level: "克系浓度 ★★★★★",
+            fit: "游戏玩家必体验的克系巅峰"
+          },
+          {
+            title: "《渔帆暗涌》/《暗黑地牢》",
+            author: "独立游戏双雄",
+            tags: ["轻恐探索", "SAN值机制", "极易上手"],
+            desc: "《渔帆暗涌》让你在白日打鱼、黑夜提防海雾诡影；《暗黑地牢》则把“火把与压力崩溃”做成最上头的回合制地牢。",
+            level: "克系浓度 ★★★★☆",
+            fit: "想轻松感受掉SAN玩法乐趣"
+          }
+        ]
+      }
+    ];
+
+    // 状态管理
+    let state = {
+      faction: "all",
+      query: "",
+      san: 99,
+      viewedIds: new Set(),
+      activeModalIndex: -1
+    };
+
+    const cardGrid = document.getElementById("cardGrid");
+    const resultCount = document.getElementById("resultCount");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const factionPills = document.getElementById("factionPills");
+    const sanCurrent = document.getElementById("sanCurrent");
+    const sanBarFill = document.getElementById("sanBarFill");
+    const sanPanel = document.getElementById("sanPanel");
+    const sanResetBtn = document.getElementById("sanResetBtn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalContent = document.getElementById("modalContent");
+    const modalCounter = document.getElementById("modalCounter");
+    const modalPrevBtn = document.getElementById("modalPrevBtn");
+    const modalNextBtn = document.getElementById("modalNextBtn");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const sanToast = document.getElementById("sanToast");
+    const sanToastTitle = document.getElementById("sanToastTitle");
+    const sanToastBody = document.getElementById("sanToastBody");
+    const recsContainer = document.getElementById("recsContainer");
+
+    let toastTimer = null;
+
+    function getFilteredEntities() {
+      const q = state.query.trim().toLowerCase();
+      return ENTITIES.filter((item) => {
+        const matchFaction = state.faction === "all" || item.faction === state.faction;
+        if (!matchFaction) return false;
+        if (!q) return true;
+        const haystack = [
+          item.name,
+          item.en,
+          item.title,
+          item.tagline,
+          item.domain,
+          item.appearance,
+          item.power,
+          item.attitude,
+          FACTIONS[item.faction].label
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function renderCards() {
+      const list = getFilteredEntities();
+      resultCount.textContent = `当前显示 ${list.length} / ${ENTITIES.length} 位档案`;
+
+      if (list.length === 0) {
+        cardGrid.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:1.05rem;color:var(--gold);margin-bottom:6px;">密典中未检索到与 “${escapeHtml(state.query)}” 匹配的实体</p>
+            <p style="font-size:0.86rem;">请尝试搜索“克苏鲁”“黄衣”“深海”“梦境”“外神”等关键词，或切换回“全部”。</p>
+          </div>
+        `;
+        return;
+      }
+
+      cardGrid.innerHTML = list.map((item) => {
+        const fac = FACTIONS[item.faction];
+        return `
+          <article class="entity-card" tabindex="0" role="button" data-id="${item.id}" aria-label="查看${item.name}完整档案">
+            <div class="card-art-wrap">
+              <img src="${item.image}" alt="${item.name}（${item.en}）暗黑漫画风立绘" loading="lazy" />
+              <div class="card-art-vignette"></div>
+              <span class="card-index">NO.${item.num}</span>
+              <span class="faction-badge ${fac.badgeClass}">${fac.label}</span>
+              <span class="card-san-tag">SAN ${item.sanCode}</span>
+            </div>
+            <div class="card-body">
+              <div class="card-name">
+                <span>${item.name}</span>
+              </div>
+              <div class="card-en">${item.en}</div>
+              <div class="card-title">${item.title}</div>
+              <p class="card-tagline">${item.tagline}</p>
+              <div class="card-footer">
+                <span class="card-danger">${item.danger}</span>
+                <span>查阅档案 →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      cardGrid.querySelectorAll(".entity-card").forEach((card) => {
+        card.addEventListener("click", () => openModalById(card.dataset.id));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openModalById(card.dataset.id);
+          }
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      })[m]);
+    }
+
+    function updateSanUI() {
+      const pct = Math.max(0, Math.min(100, (state.san / 99) * 100));
+      sanCurrent.textContent = String(state.san);
+      sanBarFill.style.width = `${pct}%`;
+
+      sanPanel.classList.remove("warn", "danger");
+      document.body.classList.remove("san-warn", "san-danger");
+
+      if (state.san <= 35) {
+        sanPanel.classList.add("danger");
+        document.body.classList.add("san-danger");
+      } else if (state.san <= 65) {
+        sanPanel.classList.add("warn");
+        document.body.classList.add("san-warn");
+      }
+    }
+
+    function showToast(title, body, isRecover = false) {
+      sanToastTitle.textContent = title;
+      sanToastBody.textContent = body;
+      sanToast.classList.toggle("recover", isRecover);
+      sanToast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        sanToast.classList.remove("show");
+      }, 3200);
+    }
+
+    function triggerSanCheck(entity) {
+      if (state.viewedIds.has(entity.id)) {
+        return;
+      }
+      state.viewedIds.add(entity.id);
+      const loss = entity.sanCost;
+      state.san = Math.max(0, state.san - loss);
+      updateSanUI();
+
+      if (loss >= 8) {
+        document.body.classList.remove("san-shake");
+        void document.body.offsetWidth;
+        document.body.classList.add("san-shake");
+      }
+
+      let statusNote = "";
+      if (state.san === 0) {
+        statusNote = "理智已彻底归零！你仿佛听到了来自拉莱耶的呼唤……快点击右上角「恢复理智」。";
+      } else if (state.san <= 35) {
+        statusNote = "警告：理智已跌入疯狂边缘，耳边开始响起模糊的低语。";
+      } else if (state.san <= 65) {
+        statusNote = "你的思维出现轻微恍惚，但仍勉强能记录眼前的档案。";
+      } else {
+        statusNote = "记录已写入密典。";
+      }
+
+      showToast(
+        `理智检定 · SAN -${loss}（剩余 ${state.san}/99）`,
+        `直视「${entity.name}」的禁忌影像令你的精神一阵战栗。${statusNote}`,
+        false
+      );
+    }
+
+    function openModalById(id) {
+      const idx = ENTITIES.findIndex((e) => e.id === id);
+      if (idx === -1) return;
+      state.activeModalIndex = idx;
+      const entity = ENTITIES[idx];
+      const fac = FACTIONS[entity.faction];
+
+      triggerSanCheck(entity);
+
+      const relChips = entity.relations.map((relId) => {
+        const target = ENTITIES.find((e) => e.id === relId);
+        if (!target) return "";
+        return `<button type="button" class="relation-chip" data-rel-id="${target.id}">${target.name}（${FACTIONS[target.faction].label}）</button>`;
+      }).join("");
+
+      modalCounter.textContent = `${entity.num} / ${ENTITIES.length}`;
+      modalContent.innerHTML = `
+        <div class="modal-left">
+          <div class="modal-portrait">
+            <img src="${entity.image}" alt="${entity.name}高清暗黑漫画立绘" />
+          </div>
+          <div class="meta-table">
+            <div class="meta-row">
+              <span class="meta-key">归属阵营</span>
+              <span class="meta-val">${fac.label}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">危险评级</span>
+              <span class="meta-val danger">${entity.danger}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">理智损耗</span>
+              <span class="meta-val danger">SAN ${entity.sanCode}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">栖息领域</span>
+              <span class="meta-val">${entity.domain}</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">初次登场</span>
+              <span class="meta-val">${entity.firstAppearance}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-right">
+          <div class="modal-header-block">
+            <div class="eyebrow">
+              <span class="inline-badge ${fac.badgeClass}">${fac.label}</span>
+              <span class="inline-badge" style="background:#0a0d11;color:var(--gold);border-color:var(--gold-dim);">档案 NO.${entity.num}</span>
+            </div>
+            <h2 class="modal-title-cn" id="modalTitleCn">${entity.name}</h2>
+            <div class="modal-title-en">${entity.en}</div>
+            <div class="modal-subtitle">${entity.title}</div>
+          </div>
+
+          <div class="dossier-section">
+            <h3>形象与不可名状特征</h3>
+            <p>${entity.appearance}</p>
+          </div>
+
+          <div class="dossier-section">
+            <h3>核心权能与宇宙定位</h3>
+            <p>${entity.power}</p>
+          </div>
+
+          <div class="dossier-section">
+            <h3>性格与对人类的态度</h3>
+            <p>${entity.attitude}</p>
+          </div>
+
+          <div class="quote-box">${entity.quote}</div>
+
+          <div class="canon-note">
+            <strong>典故与二创边界：</strong>${entity.canonNote}
+          </div>
+
+          <div class="dossier-section">
+            <h3>关联实体（点击直接跳转）</h3>
+            <div class="relation-list">${relChips}</div>
+          </div>
+        </div>
+      `;
+
+      modalContent.querySelectorAll(".relation-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openModalById(btn.dataset.relId);
+          modalContent.scrollTop = 0;
+        });
+      });
+
+      modalBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      document.body.style.overflow = "";
+      state.activeModalIndex = -1;
+    }
+
+    function stepModal(delta) {
+      if (state.activeModalIndex === -1) return;
+      const nextIdx = (state.activeModalIndex + delta + ENTITIES.length) % ENTITIES.length;
+      openModalById(ENTITIES[nextIdx].id);
+      modalContent.scrollTop = 0;
+    }
+
+    function renderRecs() {
+      recsContainer.innerHTML = REC_CATEGORIES.map((cat) => `
+        <div class="rec-category">
+          <div class="rec-cat-title">
+            <div>${cat.title}</div>
+            <span>${cat.sub}</span>
+          </div>
+          <div class="rec-grid">
+            ${cat.items.map((item) => `
+              <article class="rec-card">
+                <div class="rec-top">
+                  <div>
+                    <div class="rec-title">${item.title}</div>
+                    <div class="rec-author">${item.author}</div>
+                  </div>
+                </div>
+                <div class="rec-tags">
+                  ${item.tags.map((t) => `<span class="rec-tag">${t}</span>`).join("")}
+                </div>
+                <p class="rec-desc">${item.desc}</p>
+                <div class="rec-meta">
+                  <span class="rec-level">${item.level}</span>
+                  <span>适合：${item.fit}</span>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 绑定事件
+    factionPills.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pill-btn");
+      if (!btn) return;
+      factionPills.querySelectorAll(".pill-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.faction = btn.dataset.faction;
+      renderCards();
+    });
+
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      searchClear.classList.toggle("visible", state.query.length > 0);
+      renderCards();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      state.query = "";
+      searchClear.classList.remove("visible");
+      searchInput.focus();
+      renderCards();
+    });
+
+    sanResetBtn.addEventListener("click", () => {
+      state.san = 99;
+      state.viewedIds.clear();
+      updateSanUI();
+      showToast("理智恢复 · SAN 99/99", "你合上了古老的密典，深呼吸一口气，重新回到了安全的现实世界。", true);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b === tab;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `panel-${target}`);
+        });
+      });
+    });
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    modalPrevBtn.addEventListener("click", () => stepModal(-1));
+    modalNextBtn.addEventListener("click", () => stepModal(1));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modalBackdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") stepModal(-1);
+      if (e.key === "ArrowRight") stepModal(1);
+    });
+
+    // 初始化渲染
+    renderCards();
+    renderRecs();
+    updateSanUI();
+  </script>
+</body>
+</html>
